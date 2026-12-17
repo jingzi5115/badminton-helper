@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-inspector-id="html:901b055a:0">
+<head data-inspector-id="html:901b055a:1"><base href="/app/app_17m3656xjdv/"><script>window.appId="app_17m3656xjdv";window.userId="";window.tenantId="2854321282";window.csrfToken="";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.feishu.link";globalThis.CLIENT_BASE_PATH="/app/app_17m3656xjdv";globalThis.ENVIRONMENT="online"</script><meta property="og:title" content="羽毛球助手"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/4.svg"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%B8%3C/text%3E%3C/svg%3E"><script type="application/json" id="__srcmap">{"gen":"901b055a","file":"index.html","entries":[]}</script>
+<meta charset="utf-8" data-inspector-id="html:901b055a:2">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" data-inspector-id="html:901b055a:3">
+<meta name="theme-color" content="#eef1f6" data-inspector-id="html:901b055a:4">
+<title>羽毛球助手</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef1f6;color:#1b1d21;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;border:none;background:none;padding:0;cursor:pointer;color:inherit}
+  input,textarea,select{font-family:inherit;font-size:15px;color:#1b1d21}
+
+  .app{max-width:460px;margin:0 auto;min-height:100vh;padding:0 14px 60px;background:#eef1f6}
+
+  /* 顶部信息 */
+  .hd{padding:18px 4px 12px;display:flex;align-items:baseline;gap:6px}
+  .hd .nm{font-size:19px;font-weight:700;letter-spacing:.2px}
+  .hd .sub{font-size:13px;color:#8b90a0}
+  .hd .right{margin-left:auto;font-size:12px;color:#a3a8b8}
+
+  /* 标签条 */
+  .tabs{position:sticky;top:0;z-index:20;padding:8px 0 10px;background:linear-gradient(#eef1f6 72%,rgba(238,241,246,.85))}
+  .tabwrap{display:flex;gap:2px;overflow-x:auto;background:#fff;border-radius:15px;padding:5px;
+    box-shadow:0 2px 10px rgba(28,40,80,.05);scrollbar-width:none}
+  .tabwrap::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:8px 12px;border-radius:11px;font-size:14px;color:#5f6577;white-space:nowrap}
+  .tab.on{background:#e8efff;color:#2b5cff;font-weight:700}
+
+  /* 卡片 */
+  .card{background:#fff;border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;
+    box-shadow:0 3px 14px rgba(28,40,80,.05)}
+  .card.tight{padding:14px 16px}
+  .sec-hd{display:flex;align-items:center;margin:18px 4px 10px}
+  .mhead{display:flex;align-items:baseline;margin:16px 4px 8px}
+  .mhead .mt{font-size:13px;color:#8b90a0;font-weight:600}
+  .mhead .ms{margin-left:auto;font-size:13px;color:#3a3f4d;font-weight:700}
+  .sec-hd h2{font-size:17px;font-weight:700;margin:0}
+  .sec-hd .act{margin-left:auto;font-size:13px;color:#2b5cff;font-weight:600}
+  .card-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:2px}
+  .card-hd h3{font-size:17px;font-weight:700;margin:0;flex:1}
+  .card-hd .meta{font-size:12px;color:#9aa0b0;text-align:right;line-height:1.4;flex:0 0 auto;padding-top:3px}
+
+  .li-title{font-size:16px;font-weight:700;letter-spacing:.2px}
+  .li-meta{font-size:12px;color:#9aa0b0;margin-top:2px}
+  .lab{font-size:12px;font-weight:700;color:#2b5cff;margin:10px 0 6px}
+  .pts{margin:0;padding-left:18px}
+  .pts li{font-size:13.5px;line-height:1.78;color:#3a3f4d;margin-bottom:4px}
+  .link{display:inline-block;margin-top:8px;font-size:13.5px;color:#2b5cff;font-weight:600}
+  .hr{height:1px;background:#f0f2f7;margin:14px 0}
+
+  /* 数据块 */
+  .stats{display:flex;gap:8px}
+  .stat{flex:1;background:#f7f9fd;border-radius:13px;padding:11px 8px;text-align:center}
+  .stat b{display:block;font-size:21px;font-weight:700;letter-spacing:-.5px}
+  .stat b i{font-size:11px;font-style:normal;font-weight:600;color:#9aa0b0;margin-left:1px}
+  .stat span{font-size:11.5px;color:#8b90a0}
+
+  /* 活动卡 */
+  .ev-title{font-size:16.5px;font-weight:700;flex:1}
+  .pill{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:700;white-space:nowrap}
+  .pill.blue{background:#e8efff;color:#2b5cff}
+  .pill.green{background:#e6f7ee;color:#12a15c}
+  .pill.gray{background:#f1f3f8;color:#8b90a0}
+  .pill.orange{background:#fff1e6;color:#e0761b}
+  .rows{display:flex;flex-direction:column;gap:5px;margin:10px 0 2px}
+  .row{display:flex;font-size:13px;color:#4a5060}
+  .row .k{width:38px;color:#a3a8b8;flex:0 0 38px}
+  .bar{height:6px;background:#eef1f7;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fb0ff,#2b5cff)}
+  .cap{display:flex;justify-content:space-between;font-size:12px;color:#9aa0b0;margin-top:6px}
+  .btns{display:flex;gap:8px;margin-top:12px}
+  .btn{flex:1;height:40px;border-radius:12px;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .btn.primary{background:#2b5cff;color:#fff}
+  .btn.primary:active{background:#1f4ce0}
+  .btn.ghost{background:#f2f4fa;color:#5f6577}
+  .btn.disabled{background:#f2f4fa;color:#b7bcc9}
+  .btn.sm{height:34px;font-size:13px;flex:0 0 auto;padding:0 14px}
+
+  /* 花费 */
+  .big{font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+  .big small{font-size:13px;font-weight:600;color:#9aa0b0;letter-spacing:0;margin-left:6px}
+  .cbars{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .cbar{display:flex;align-items:center;gap:10px}
+  .cbar .cn{font-size:12.5px;color:#5f6577;width:34px;flex:0 0 34px}
+  .cbar .ct{flex:1;height:8px;background:#f0f2f8;border-radius:99px;overflow:hidden}
+  .cbar .ct i{display:block;height:100%;border-radius:99px}
+  .cbar .cv{font-size:12.5px;color:#3a3f4d;font-weight:600;width:52px;text-align:right;flex:0 0 52px}
+
+  .line-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f4f5f9}
+  .line-item:last-child{border-bottom:none}
+  .line-item .ic{width:30px;height:30px;border-radius:9px;background:#f4f7ff;color:#2b5cff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 30px}
+  .line-item .tx{flex:1;min-width:0}
+  .line-item .tx b{display:block;font-size:13.5px;font-weight:600;font-weight:600}
+  .line-item .tx span{font-size:11.5px;color:#a3a8b8}
+  .line-item .am{font-size:14px;font-weight:700;flex:0 0 auto}
+
+  /* 球拍 */
+  .lbs{display:flex;align-items:baseline;gap:4px}
+  .lbs b{font-size:26px;font-weight:700;letter-spacing:-1px}
+  .lbs span{font-size:12px;color:#9aa0b0}
+
+  /* 设置 */
+  .set-row{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f4f5f9;font-size:14.5px}
+  .set-row:last-child{border-bottom:none}
+  .set-row .v{margin-left:auto;color:#8b90a0;font-size:13.5px}
+  .set-row .arrow{color:#c8ccd8;margin-left:6px;font-size:13px}
+  .danger{color:#e5484d}
+
+  .empty{text-align:center;color:#a3a8b8;font-size:13px;padding:22px 0}
+
+  /* 弹层 */
+  .mask{position:fixed;inset:0;background:rgba(16,22,40,.42);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .mask.on{display:flex}
+  .sheet{width:100%;max-width:460px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    max-height:88vh;overflow-y:auto;animation:up .22s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-hd{display:flex;align-items:center;margin-bottom:14px}
+  .sheet-hd h3{margin:0;font-size:17px;font-weight:700;flex:1}
+  .sheet-hd .x{color:#a3a8b8;font-size:16px;padding:4px}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-size:12px;color:#8b90a0;margin-bottom:5px;font-weight:600}
+  .fld input,.fld textarea,.fld select{width:100%;border:1px solid #e6e9f1;background:#fafbfe;border-radius:11px;
+    padding:11px 12px;outline:none;font-size:15px}
+  .fld input:focus,.fld textarea:focus{border-color:#b3c6ff;background:#fff}
+  .fld textarea{min-height:120px;line-height:1.7;resize:vertical}
+  .fld .hint{font-size:11.5px;color:#b0b5c3;margin-top:5px}
+  .f2{display:flex;gap:10px}
+  .f2>*{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12.5px;padding:6px 11px;border-radius:99px;background:#f2f4fa;color:#5f6577}
+  .chip:active{background:#e8efff;color:#2b5cff}
+  .sheet-ft{display:flex;gap:10px;margin-top:6px}
+  .pre{background:#f7f9fd;border-radius:12px;padding:12px;font-size:11.5px;line-height:1.6;
+    white-space:pre-wrap;word-break:break-all;color:#4a5060;max-height:50vh;overflow:auto;margin:0}
+
+  .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:rgba(24,28,40,.9);color:#fff;
+    font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 图表 */
+  .trend{display:flex;align-items:flex-end;gap:4px;height:104px;margin-top:14px}
+  .tcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .tb{display:flex;align-items:flex-end;gap:2px;height:82px;width:100%;justify-content:center}
+  .tb i{width:7px;border-radius:3px 3px 0 0;display:block}
+  .tb i.q{background:linear-gradient(180deg,#a9c1ff,#2b5cff)}
+  .tb i.t{background:linear-gradient(180deg,#ffd08a,#e0761b)}
+  .tcol .lbl{font-size:10px;color:#a3a8b8;margin-top:6px}
+  .lgd{display:flex;gap:16px;justify-content:center;font-size:11.5px;color:#8b90a0;margin-top:10px}
+  .lgd i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:1px}
+  .lgd .dq{background:#2b5cff}
+  .lgd .dt{background:#e0761b}
+  .catrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4a5060;margin-top:9px}
+  .catrow .nm{width:40px;color:#8b90a0;flex:0 0 40px}
+  .catrow .barwrap{flex:1;height:8px;background:#f1f4fa;border-radius:99px;overflow:hidden}
+  .catrow .barwrap i{display:block;height:100%;border-radius:99px}
+  .catrow .amt{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-inspector-id="html:901b055a:5">
+<div class="app" id="app" data-inspector-id="html:901b055a:6"></div>
+<div class="mask" id="mask" data-inspector-id="html:901b055a:7"><div class="sheet" id="sheet" data-inspector-id="html:901b055a:8"></div></div>
+<div class="toast" id="toast" data-inspector-id="html:901b055a:9"></div>
+
+<script>
+/* ===== 数据 ===== */
+var KEY = 'badminton_state_v5_a6975490';
+/* 来自飞书「羽毛球档案」多维表格的初始数据 */
+var BOOT = {"lessons":[{"seq":1,"date":"2026-03-25","venue":"","time":"","dur":56.0,"site":80.0,"fee":160.0,"left":"42.9","points":[]},{"seq":2,"date":"2026-04-19","venue":"","time":"","dur":46.0,"site":120.0,"fee":160.0,"left":"42.1","points":[]},{"seq":3,"date":"2026-05-05","venue":"","time":"","dur":70.0,"site":80.0,"fee":160.0,"left":"41","points":[]},{"seq":4,"date":"2026-05-10","venue":"","time":"","dur":71.0,"site":120.0,"fee":160.0,"left":"39.8","points":[]},{"seq":5,"date":"2026-05-23","venue":"","time":"","dur":68.0,"site":80.0,"fee":160.0,"left":"38.7","points":[]},{"seq":6,"date":"2026-05-24","venue":"","time":"","dur":51.0,"site":80.0,"fee":160.0,"left":"37.8","points":[]},{"seq":7,"date":"2026-06-02","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"36.8","points":[]},{"seq":8,"date":"2026-06-16","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"35.8","points":[]},{"seq":9,"date":"2026-06-20","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"34.8","points":[]},{"seq":10,"date":"2026-06-23","venue":"","time":"","dur":120.0,"site":200.0,"fee":0.0,"left":"32.8","points":[]},{"seq":11,"date":"2026-07-23","venue":"","time":"","dur":90.0,"site":170.0,"fee":240.0,"left":"31.3","points":[]},{"seq":12,"date":"2026-07-27","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"30.3","points":[]},{"seq":13,"date":"2026-07-29","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"29.3","points":[]},{"seq":14,"date":"2026-08-03","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"28.3","points":[]},{"seq":15,"date":"2026-08-05","venue":"","time":"","dur":90.0,"site":120.0,"fee":240.0,"left":"26.8","points":[]},{"seq":16,"date":"2026-08-10","venue":"","time":"","dur":60.0,"site":80.0,"fee":160.0,"left":"25.8","points":[]},{"seq":17,"date":"2026-08-15","venue":"","time":"","dur":69.2,"site":80.0,"fee":160.0,"left":"24.6","points":[]},{"seq":18,"date":"2026-08-16","venue":"","time":"","dur":52.7,"site":80.0,"fee":160.0,"left":"23.8","points":[]},{"seq":19,"date":"2026-08-21","venue":"","time":"","dur":60.4,"site":80.0,"fee":160.0,"left":"22.8","points":[]},{"seq":20,"date":"2026-08-22","venue":"","time":"","dur":58.3,"site":80.0,"fee":160.0,"left":"21.8","points":[]},{"seq":21,"date":"2026-10-17","venue":"","time":"","dur":66.3,"site":120.0,"fee":160.0,"left":"20.7","points":[]},{"seq":22,"date":"2026-11-07","venue":"","time":"","dur":53.0,"site":80.0,"fee":160.0,"left":"19.8","points":[]},{"seq":23,"date":"2026-11-14","venue":"","time":"","dur":58.0,"site":120.0,"fee":160.0,"left":"18.8","points":[]},{"seq":24,"date":"2026-12-04","venue":"","time":"","dur":52.7,"site":80.0,"fee":160.0,"left":"18","points":[]},{"seq":25,"date":"2026-12-05","venue":"","time":"","dur":56.3,"site":120.0,"fee":160.0,"left":"17","points":[]},{"seq":26,"date":"2026-12-10","venue":"","time":"","dur":61.2,"site":120.0,"fee":160.0,"left":"16","points":[]},{"seq":27,"date":"2026-12-16","venue":"","time":"","dur":60.0,"site":99.0,"fee":160.0,"left":"15","points":["反手接杀：右脚跟上，先出拍、拍带人","正手接杀：拍子要伸出来","杀完球马上准备下一拍","挑球：也是拍带人"]}],"expenses":[{"date":"2026-03-25","cat":"场地","amount":80.0,"note":""},{"date":"2026-04-19","cat":"场地","amount":120.0,"note":""},{"date":"2026-05-05","cat":"场地","amount":80.0,"note":""},{"date":"2026-05-10","cat":"场地","amount":120.0,"note":""},{"date":"2026-05-23","cat":"场地","amount":80.0,"note":""},{"date":"2026-05-24","cat":"场地","amount":80.0,"note":""},{"date":"2026-06-02","cat":"场地","amount":80.0,"note":""},{"date":"2026-06-16","cat":"场地","amount":80.0,"note":""},{"date":"2026-06-20","cat":"场地","amount":80.0,"note":""},{"date":"2026-06-23","cat":"场地","amount":200.0,"note":"训练费含场地费（一对三）"},{"date":"2026-07-23","cat":"场地","amount":170.0,"note":""},{"date":"2026-07-27","cat":"场地","amount":80.0,"note":""},{"date":"2026-07-29","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-03","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-05","cat":"场地","amount":120.0,"note":""},{"date":"2026-08-10","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-15","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-16","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-21","cat":"场地","amount":80.0,"note":""},{"date":"2026-08-22","cat":"场地","amount":80.0,"note":""},{"date":"2026-10-17","cat":"场地","amount":120.0,"note":""},{"date":"2026-11-07","cat":"场地","amount":80.0,"note":""},{"date":"2026-11-14","cat":"场地","amount":120.0,"note":""},{"date":"2026-12-04","cat":"场地","amount":80.0,"note":""},{"date":"2026-12-05","cat":"场地","amount":120.0,"note":""},{"date":"2026-12-10","cat":"场地","amount":120.0,"note":""},{"date":"2026-03-25","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-04-19","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-05-05","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-05-10","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-05-23","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-05-24","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-06-02","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-06-16","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-06-20","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-07-23","cat":"课时","amount":240.0,"note":"1.5小时 × 160元"},{"date":"2026-07-27","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-07-29","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-03","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-05","cat":"课时","amount":240.0,"note":"1.5小时 × 160元"},{"date":"2026-08-10","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-15","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-16","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-21","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-22","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-10-17","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-11-07","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-11-14","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-12-04","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-12-05","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-12-10","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-12-15","cat":"活动","amount":56.7,"note":"西站李宁【周二晚场】费用AA制混双｜男双｜女双"},{"date":"2026-12-14","cat":"活动","amount":56.9,"note":"西站李宁【周一晚场】场地费及球费AA"},{"date":"2026-12-09","cat":"活动","amount":53.2,"note":"西站李宁【周三晚场】费用AA制混双"},{"date":"2026-12-07","cat":"活动","amount":54.3,"note":"西站李宁【周一晚场】费用AA制混双｜男双｜女双"},{"date":"2026-12-06","cat":"活动","amount":71.2,"note":"吉结号→北二环贝特欢乐早场2026101"},{"date":"2026-11-30","cat":"活动","amount":56.2,"note":"西站李宁【周一晚场】综合费41元+AA（12-01 23:37 付款）"},{"date":"2026-12-01","cat":"活动","amount":56.6,"note":"西站李宁【周二晚场】综合费41元+AA"},{"date":"2026-11-29","cat":"活动","amount":73.2,"note":"吉结号→北二环贝特欢乐早场2026099"},{"date":"2026-11-26","cat":"活动","amount":48.0,"note":"西站李宁【周四晚场】综合费41元+AA"},{"date":"2026-11-24","cat":"活动","amount":57.0,"note":"西站李宁【周二晚场】综合费41元+AA"},{"date":"2026-11-18","cat":"活动","amount":27.8,"note":"西站李宁【周三上午场】场地费16元"},{"date":"2026-11-15","cat":"活动","amount":53.4,"note":"西站李宁【周日晚场】综合费41元+AA"},{"date":"2026-11-12","cat":"活动","amount":55.9,"note":"西站李宁【周四晚场】综合费41元+AA（11-13 09:55 付款）"},{"date":"2026-11-08","cat":"活动","amount":71.8,"note":"吉结号→北二环贝特欢乐早场2026093（11-11 20:15 付款，早场2026093）"},{"date":"2026-11-10","cat":"活动","amount":55.0,"note":"西站李宁【周二晚场】综合费41元+AA"},{"date":"2026-11-09","cat":"活动","amount":58.5,"note":"11/9 未去但照收场地费（西站李宁周一晚场，综合费41元+AA）"},{"date":"2026-11-04","cat":"活动","amount":55.4,"note":"西站李宁【周三晚场】综合费41元+AA"},{"date":"2026-11-02","cat":"活动","amount":54.7,"note":"西站李宁【周一晚场】综合费41元+AA"},{"date":"2026-11-01","cat":"活动","amount":72.8,"note":"吉结号→北二环贝特欢乐早场2026091（11-02 07:23 付款）"},{"date":"2026-10-29","cat":"活动","amount":53.8,"note":"西站李宁【周四晚场】综合费41元+AA"},{"date":"2026-10-28","cat":"活动","amount":56.6,"note":"西站李宁【周三晚场】综合费41元+AA"},{"date":"2026-10-19","cat":"活动","amount":55.5,"note":"西站李宁【周一晚场】综合费41元+AA"},{"date":"2026-10-18","cat":"活动","amount":67.8,"note":"吉结号→北二环贝特欢乐早场2026088"},{"date":"2026-10-15","cat":"活动","amount":56.8,"note":"西站李宁【周四晚场】综合费41元+AA"},{"date":"2026-10-13","cat":"活动","amount":57.5,"note":"西站李宁【周二晚场】综合费41元+AA"},{"date":"2026-10-11","cat":"活动","amount":67.8,"note":"吉结号→北二环贝特欢乐早场2026086"},{"date":"2026-10-09","cat":"活动","amount":51.7,"note":"西站李宁【周五晚场】综合费41元+AA"},{"date":"2026-08-27","cat":"活动","amount":52.0,"note":"西站李宁周四晚场【综合费41元+A球费】"},{"date":"2026-08-26","cat":"活动","amount":51.6,"note":"西站李宁周三晚场【综合费41元+A球费】"},{"date":"2026-08-25","cat":"活动","amount":49.3,"note":"西站李宁周二晚场【综合费41元+A球费】"},{"date":"2026-08-24","cat":"活动","amount":52.0,"note":"西站李宁周一晚场【综合费41元+A球费】"},{"date":"2026-08-23","cat":"活动","amount":67.8,"note":"吉结号→北二环贝特欢乐早场2026070"},{"date":"2026-08-22","cat":"活动","amount":67.2,"note":"吉结号→北二环贝特欢乐早场2026069（08-23 23:56 付款）"},{"date":"2026-08-20","cat":"活动","amount":51.2,"note":"西站李宁周四晚场【综合费41元+A球费】"},{"date":"2026-08-18","cat":"活动","amount":47.3,"note":"西站李宁周二下班局18-20点【综合费41元+A球费】"},{"date":"2026-08-17","cat":"活动","amount":48.9,"note":"西站李宁周一晚场【综合费41元+A球费】（08-18 06:28 付款）"},{"date":"2026-08-16","cat":"活动","amount":67.6,"note":"吉结号→北二环贝特欢乐早场2026068（08-17 11:38 付款）"},{"date":"2026-08-14","cat":"活动","amount":61.67,"note":"东单20-22"},{"date":"2026-08-13","cat":"活动","amount":49.1,"note":"西站李宁周四晚场【综合费41元+A球费】"},{"date":"2026-08-12","cat":"活动","amount":49.0,"note":"西站李宁周三晚场【综合费41元+A球费】"},{"date":"2026-08-11","cat":"活动","amount":50.6,"note":"西站李宁周二晚场【综合费41元+A球费】"},{"date":"2026-07-25","cat":"活动","amount":35.0,"note":"【她】·🏸女双群活动|联名款亚7【35元】"},{"date":"2026-07-19","cat":"活动","amount":67.98,"note":"吉结号→北二环贝特欢乐早场2026061"},{"date":"2026-07-11","cat":"活动","amount":68.3,"note":"吉结号→北二环贝特欢乐早场2026058（07-12 06:21 付款）"},{"date":"2026-07-07","cat":"活动","amount":62.0,"note":"马连道荣丰20-22【亚2/4】"},{"date":"2026-07-05","cat":"活动","amount":69.8,"note":"吉结号→北二环贝特欢乐早场2026057（07-06 21:55 付款）"},{"date":"2026-07-04","cat":"活动","amount":68.7,"note":"吉结号→北二环贝特欢乐早场2026056"},{"date":"2026-06-28","cat":"活动","amount":69.4,"note":"吉结号→北二环贝特欢乐早场2026055（06-29 17:51 付款）"},{"date":"2026-06-24","cat":"活动","amount":62.0,"note":"马连道荣丰【亚2/4】"},{"date":"2026-06-27","cat":"活动","amount":69.4,"note":"吉结号→北二环贝特欢乐早场2026054"},{"date":"2026-06-17","cat":"活动","amount":60.5,"note":"马连道荣丰【亚2/4】（06-19 12:03 付款）"},{"date":"2026-06-15","cat":"活动","amount":62.0,"note":"马连道荣丰【亚2/4】"},{"date":"2026-12-05","cat":"活动","amount":46.0,"note":"汇文中学羽毛球馆"},{"date":"2026-11-14","cat":"活动","amount":55.0,"note":"汇文中学羽毛球馆"},{"date":"2026-11-28","cat":"活动","amount":46.0,"note":"汇文中学羽毛球馆"},{"date":"2026-10-31","cat":"活动","amount":46.0,"note":"汇文中学羽毛球馆"},{"date":"2026-06-13","cat":"活动","amount":56.0,"note":"汇文中学羽毛球馆"},{"date":"2026-05-30","cat":"活动","amount":40.0,"note":"汇文中学羽毛球馆"},{"date":"2026-04-18","cat":"活动","amount":30.0,"note":"汇文中学羽毛球馆"},{"date":"2026-04-25","cat":"活动","amount":30.0,"note":"汇文中学羽毛球馆"},{"date":"2026-03-07","cat":"活动","amount":42.0,"note":"汇文中学羽毛球馆"},{"date":"2026-08-06","cat":"活动","amount":65.0,"note":"德必体育馆"},{"date":"2026-07-22","cat":"活动","amount":72.0,"note":"龙潭湖"},{"date":"2026-06-26","cat":"活动","amount":68.0,"note":"龙潭湖"},{"date":"2026-05-29","cat":"活动","amount":69.0,"note":"龙潭湖"},{"date":"2026-05-31","cat":"活动","amount":72.0,"note":"贝特"},{"date":"2026-05-20","cat":"活动","amount":0.0,"note":"昌盛体育馆（单位活动，免费）"},{"date":"2026-05-24","cat":"活动","amount":65.0,"note":"东单"},{"date":"2026-10-07","cat":"活动","amount":0.0,"note":"昌盛体育馆（单位活动，免费）"},{"date":"2026-07-28","cat":"活动","amount":57.9,"note":"超级秀场星耀俱乐部"},{"date":"2026-08-01","cat":"活动","amount":34.7,"note":"超级秀场星耀俱乐部"},{"date":"2026-08-04","cat":"活动","amount":78.78,"note":"场地费"},{"date":"2026-08-07","cat":"活动","amount":62.89,"note":"场地费"},{"date":"2026-08-18","cat":"活动","amount":49.5,"note":"李宁博乐"},{"date":"2026-08-02","cat":"活动","amount":60.0,"note":"场地费（约60元，无明细凭证）"},{"date":"2026-08-08","cat":"活动","amount":60.0,"note":"场地费（约60元，无明细凭证）"},{"date":"2026-08-09","cat":"活动","amount":64.1,"note":"早场 07:00-10:00"},{"date":"2026-08-09","cat":"活动","amount":120.0,"note":"场地费（晚场 17:00-18:00）"},{"date":"2026-05-31","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-06-27","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-06-28","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-07-04","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-07-05","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-07-11","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-07-19","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-08-16","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-08-22","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-08-23","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-10-11","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-10-18","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-11-01","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-11-08","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-11-29","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-12-06","cat":"停车","amount":24.0,"note":"停车费（贝特）"},{"date":"2026-06-03","cat":"活动","amount":0.0,"note":"昌盛体育馆（单位活动，免费）"},{"date":"2026-12-16","cat":"场地","amount":99.0,"note":"悦动达人羽毛球馆"},{"date":"2026-12-16","cat":"课时","amount":160.0,"note":"1小时 × 160元"},{"date":"2026-08-18","cat":"球拍","amount":1109.0,"note":"9000P 4U6 新拍（拍+线共1199，线90）"},{"date":"2026-08-18","cat":"穿线","amount":90.0,"note":"63线 26磅"}],"stats":{"monthBadminton":7,"yearBadminton":105,"yearSessions":186,"yearHours":196.9,"yearCost":12978.32},"tips":[{"date":"2026-12-18","time":"21:00-22:00","title":"龙潭训练","note":""},{"date":"2026-12-19","time":"","title":"早场","note":"待定"},{"date":"2026-12-20","time":"","title":"早场","note":"待定"}]};
+var SPORT = {"total":{"count":186,"hours":247.6,"days":142},"byProject":[{"name":"羽毛球","count":78,"hours":168.0},{"name":"游泳","count":48,"hours":30.1},{"name":"羽毛球训练","count":27,"hours":28.8},{"name":"瑜伽","count":17,"hours":12.9},{"name":"跑步","count":10,"hours":3.2},{"name":"跑步机","count":5,"hours":3.0},{"name":"骑行","count":1,"hours":1.5}],"months":[{"m":"2026-01","count":6,"hours":4.1},{"m":"2026-02","count":9,"hours":6.4},{"m":"2026-03","count":7,"hours":6.2},{"m":"2026-04","count":23,"hours":18.8},{"m":"2026-05","count":24,"hours":27.2},{"m":"2026-06","count":17,"hours":26.9},{"m":"2026-07","count":14,"hours":25.5},{"m":"2026-08","count":42,"hours":60.2},{"m":"2026-09","count":1,"hours":0.0},{"m":"2026-10","count":13,"hours":23.1},{"m":"2026-11","count":18,"hours":30.7},{"m":"2026-12","count":12,"hours":18.5}],"recent":[{"date":"2026-12-16","p":"羽毛球训练","min":60.0,"note":"21:00-22:00 悦动达人羽毛球馆"},{"date":"2026-12-15","p":"羽毛球","min":120.0,"note":"20:00-22:00"},{"date":"2026-12-14","p":"羽毛球","min":120.0,"note":"20:00-22:00"},{"date":"2026-12-10","p":"羽毛球训练","min":61.2,"note":"20:59"},{"date":"2026-12-09","p":"羽毛球","min":113.0,"note":"20:14"},{"date":"2026-12-07","p":"羽毛球","min":112.0,"note":"20:12"},{"date":"2026-12-06","p":"羽毛球","min":182.4,"note":"07:07"},{"date":"2026-12-05","p":"羽毛球","min":114.5,"note":"19:12"}],"bmMonths":[{"m":"2026-03","q":1,"t":1},{"m":"2026-04","q":2,"t":1},{"m":"2026-05","q":5,"t":4},{"m":"2026-06","q":8,"t":4},{"m":"2026-07","q":8,"t":3},{"m":"2026-08","q":23,"t":7},{"m":"2026-09","q":0,"t":0},{"m":"2026-10","q":10,"t":1},{"m":"2026-11","q":14,"t":2},{"m":"2026-12","q":7,"t":4}]};
+var S = loadState();
+var TAB = 'overview';
+
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+var TODAY = todayISO();
+
+function daysFromNow(iso){
+  var a = new Date(iso + 'T00:00:00');
+  var b = new Date(TODAY + 'T00:00:00');
+  return Math.round((a - b) / 86400000);
+}
+function fmtDate(iso){
+  var d = new Date(iso + 'T00:00:00');
+  var w = '日一二三四五六'.charAt(d.getDay());
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 周' + w;
+}
+function money(n){
+  n = Number(n) || 0;
+  return '¥' + (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n) : n.toFixed(2));
+}
+function uid(){ return 'i' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100); }
+
+function emptyState(){
+  var lessons = (BOOT.lessons || []).map(function(l){
+    return { id:'l' + l.seq, seq:l.seq, date:l.date, coach:'', venue:l.venue || '', time:l.time || '',
+      dur:l.dur, site:l.site, fee:l.fee, left:l.left, points:l.points || [] };
+  });
+  var expenses = (BOOT.expenses || []).map(function(x, i){
+    return { id:'x' + i, date:x.date, cat:x.cat, amount:x.amount, note:x.note || '' };
+  });
+  return {
+    user: { name:'镜子', age:40, years:0, months:0, venues:['李宁博乐','龙潭','东单','汇文'] },
+    remain: (BOOT.lessons.length ? BOOT.lessons[BOOT.lessons.length-1].left : 0),
+    lessons: lessons,
+    events: [],
+    expenses: expenses,
+    rackets: [{"name":"天斧 100ZZ","lbs":24,"last":"2026-08-01","note":"80线 · 24 磅"},{"name":"9000P 4U6","lbs":26,"last":"2026-08-18","note":"63线 · 26 磅"}],  };
+}
+function sampleState(){
+  return {
+    user: { name: '考拉', age: 36, years: 3, months: 11, venues: ['朝阳体育馆'] },
+    remain: 14,
+    lessons: [
+      { id:'l116', seq:116, date:'2026-12-10', coach:'尤尼克斯', place:'朝阳体育馆',
+        points:[
+          '控制节奏：打完球不要乱动、不要回冲，先判断球路，再迅速起跳，借助起跳蹬转的力量把球打下去；回冲会造成二次启动，二次启动后就很难借到蹬转力量，节奏就慢了',
+          '推球、抽球要迎上去，脚步跟上一步，不要原地等着，要抢点',
+          '架拍要再高一些'
+        ]},
+      { id:'l115', seq:115, date:'2026-12-03', coach:'尤尼克斯', place:'朝阳体育馆',
+        points:[
+          '正手挑球用小臂带动手腕，别抡大臂，出球才稳',
+          '网前搓球贴网后立刻回中心位，不要停在网前看球'
+        ]},
+      { id:'l114', seq:114, date:'2026-11-26', coach:'尤尼克斯', place:'朝阳体育馆',
+        points:[
+          '后场两步半到位，最后一步跨出去再挥拍，不要边退边打',
+          '杀球落点先打中路，别一上来就追求边线'
+        ]}
+    ],
+    events: [
+      { id:'e1', title:'周三晚固定局', date:'2026-12-17', time:'19:00-21:00', place:'奥体羽毛球馆 3、4 号场',
+        cap:12, joined:9, mine:true, fee:35, level:'中级' },
+      { id:'e2', title:'周六下午双打', date:'2026-12-19', time:'14:00-16:00', place:'朝阳体育馆 2 号场',
+        cap:8, joined:8, mine:false, fee:40, level:'中高级' },
+      { id:'e3', title:'元旦友谊赛', date:'2027-01-01', time:'10:00-12:00', place:'东单体育中心 1 号场',
+        cap:16, joined:6, mine:false, fee:60, level:'不限' }
+    ],
+    expenses: [
+      { id:'x1', date:'2026-12-10', cat:'课时', amount:300, note:'第 116 次课 · 10 节' },
+      { id:'x2', date:'2026-12-08', cat:'球', amount:96, note:'亚狮龙 3 号 一筒' },
+      { id:'x3', date:'2026-12-05', cat:'场地', amount:140, note:'周三局 AA' },
+      { id:'x4', date:'2026-11-28', cat:'穿线', amount:45, note:'天斧 88D Pro · 27 磅' },
+      { id:'x5', date:'2026-11-20', cat:'场地', amount:120, note:'周六双打' },
+      { id:'x6', date:'2026-11-15', cat:'课时', amount:300, note:'第 115 次课 · 10 节' }
+    ],
+    rackets: [
+      { id:'r1', name:'天斧 88D Pro', lbs:27, last:'2026-11-28', note:'主力拍 · 4U' },
+      { id:'r2', name:'弓箭 11 Pro', lbs:25, last:'2026-09-12', note:'备用拍 · 4U' }
+    ]
+  };
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && o.user){
+        if(!o.user.venues) o.user.venues = o.user.home ? [o.user.home] : [];
+        return o;
+      }
+    }
+  }catch(e){}
+  return emptyState();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ===== 计算 ===== */
+function monthKey(iso){ return iso.slice(0, 7); }
+function thisMonth(){ return TODAY.slice(0, 7); }
+function monthExpenses(){
+  return S.expenses.filter(function(x){ return monthKey(x.date) === thisMonth(); });
+}
+function monthTotal(){
+  return monthExpenses().reduce(function(s, x){ return s + Number(x.amount); }, 0);
+}
+function byCat(){
+  var m = {};
+  monthExpenses().forEach(function(x){ m[x.cat] = (m[x.cat] || 0) + Number(x.amount); });
+  return m;
+}
+var CAT_COLOR = { '球拍':'#9b8cff', '场地':'#2b5cff', '课时':'#7a8cff', '球':'#39b98a', '穿线':'#f0a13b', '活动':'#b47cff', '停车':'#3fb3c9', '其他':'#b4bbcc' };
+function catColor(c){ return CAT_COLOR[c] || '#b4bbcc'; }
+function monthAttendance(){
+  var lessons = S.lessons.filter(function(l){ return monthKey(l.date) === thisMonth(); }).length;
+  var evs = S.events.filter(function(e){ return e.mine && monthKey(e.date) === thisMonth(); }).length;
+  return lessons + evs;
+}
+function upcoming(){
+  return S.events.filter(function(e){ return daysFromNow(e.date) >= 0; })
+    .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+}
+function lessonLeftText(l){
+  return l.date + ' · 还剩 ' + S.remain + ' 次';
+}
+
+/* ===== 视图 ===== */
+function viewOverview(){
+  var ev = upcoming()[0];
+  var latest = S.lessons.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; })[0];
+  var h = '';
+
+  h += '<div class="card">';
+  h += '<div class="stats">';
+  h += '<div class="stat"><b>' + BOOT.stats.monthBadminton + '<i>场</i></b><span>本月球局</span></div>';
+  h += '<div class="stat"><b>' + S.remain + '<i>次</i></b><span>剩余课时</span></div>';
+  h += '<div class="stat"><b>' + BOOT.stats.yearBadminton + '<i>次</i></b><span>全年羽毛球</span></div>';
+  h += '</div></div>';
+  if(BOOT.tips && BOOT.tips.length){
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>接下来</h3><div class="meta">近期安排</div></div>';
+    BOOT.tips.forEach(function(t){
+      var d = new Date(t.date + 'T00:00:00');
+      var wd = '日一二三四五六'.charAt(d.getDay());
+      h += '<div class="row" style="align-items:center;gap:8px;margin-top:8px">';
+      h += '<span style="flex:0 0 64px;color:#8b90a0;font-size:12.5px">周' + wd + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>';
+      h += '<span style="flex:1;color:#1b1d21">' + esc(t.title) + '</span>';
+      h += '<span style="color:#8b90a0;font-size:12.5px">' + esc(t.time) + '</span>';
+      if(t.note) h += '<span class="pill orange">' + esc(t.note) + '</span>';
+      h += '</div>';
+    });
+    h += '</div>';
+  }
+
+  if(!S.lessons.length && !S.events.length && !S.rackets.length){
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>从这三步开始</h3><div class="meta">两分钟搞定</div></div>';
+    h += '<div style="font-size:13px;color:#5f6577;line-height:1.85;margin-top:6px">先把昵称球龄填上，之后每次打完记一笔。数据存在你自己手机上，填错也能改。</div>';
+    h += '<div class="btns"><button class="btn primary" onclick="editProfile()">填我的信息</button>';
+    h += '<button class="btn ghost" onclick="addLesson()">记一次课</button></div>';
+    h += '<div class="btns"><button class="btn ghost" onclick="addEvent()">发起活动</button>';
+    h += '<button class="btn ghost" onclick="addExpense()">记一笔花费</button></div>';
+    h += '</div>';
+    return h;
+  }
+
+  if(ev){
+    var d = daysFromNow(ev.date);
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>下一场 · ' + ev.title + '</h3>';
+    h += '<div class="meta">' + (d === 0 ? '就是今天' : (d === 1 ? '明天' : '还有 ' + d + ' 天')) + '</div></div>';
+    h += '<div class="rows">';
+    h += '<div class="row"><span class="k">时间</span><span>' + fmtDate(ev.date) + ' ' + ev.time + '</span></div>';
+    h += '<div class="row"><span class="k">场地</span><span>' + ev.place + '</span></div>';
+    h += '<div class="row"><span class="k">人数</span><span>' + ev.joined + ' / ' + ev.cap + (ev.mine ? ' · 我已报名' : '') + '</span></div>';
+    h += '</div>';
+    h += '<div class="bar"><i style="width:' + Math.min(100, ev.joined / ev.cap * 100) + '%"></i></div>';
+    h += '</div>';
+  }
+
+  if(latest){
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>最近课程</h3><div class="meta">最近 ' + Math.min(2, S.lessons.length) + ' 次 · 含课堂笔记要点</div></div>';
+    h += lessonBlock(latest, true);
+    h += '</div>';
+  }else{
+    h += '<div class="card"><div class="card-hd"><h3>最近课程</h3></div>';
+    h += '<div class="empty">还没有课程记录，<span class="link" onclick="addLesson()">记一次 ›</span></div></div>';
+  }
+  h += overviewCharts();
+  h += '<div class="card tight">';
+  h += '<div class="set-row" onclick="go(\'expenses\')"><span>本月花费</span><span class="v">' + money(monthTotal()) + '</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="go(\'rackets\')"><span>待换线球拍</span><span class="v">' + S.rackets.filter(function(r){ return daysFromNow(r.last) < -45; }).length + ' 支</span><span class="arrow">›</span></div>';
+  h += '</div>';
+  return h;
+}
+
+
+function overviewCharts(){
+  var h = '';
+
+  /* 课时进度 */
+  var usedMin = 0;
+  S.lessons.forEach(function(l){ usedMin += Number(l.dur) || 0; });
+  var usedH = usedMin / 60;
+  var remainH = Number(S.remain) || 0;
+  var totalH = usedH + remainH;
+  var pct = totalH > 0 ? usedH / totalH * 100 : 0;
+  h += '<div class="card">';
+  h += '<div class="card-hd"><h3>课时进度</h3><div class="meta">已上 ' + usedH.toFixed(1) + ' 小时 · 还剩 ' + remainH + ' 课时</div></div>';
+  h += '<div class="bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
+  h += '<div class="cap"><span>已上 ' + S.lessons.length + ' 次</span><span>共 ' + totalH.toFixed(1) + ' 课时</span></div>';
+  var t0 = new Date(TODAY + 'T00:00:00').getTime();
+  var recH = 0;
+  S.lessons.forEach(function(l){
+    var t = new Date(l.date + 'T00:00:00').getTime();
+    if(t0 - t <= 56 * 86400000){ recH += Number(l.dur) || 0; }
+  });
+  recH = recH / 60;
+  if(recH > 0 && remainH > 0){
+    var weeks = remainH / (recH / 8);
+    var end = new Date(t0 + weeks * 7 * 86400000);
+    h += '<div class="cap"><span>近 8 周 ' + (recH / 8).toFixed(1) + ' 小时/周</span><span>约够到 ' + end.getFullYear() + ' 年 ' + (end.getMonth() + 1) + ' 月</span></div>';
+  }
+  h += '</div>';
+
+  /* 月度趋势 */
+  if(typeof SPORT !== 'undefined' && SPORT && SPORT.bmMonths && SPORT.bmMonths.length){
+    var ms = SPORT.bmMonths.slice(-12);
+    var maxv = 1;
+    ms.forEach(function(m){ if(m.q + m.t > maxv) maxv = m.q + m.t; });
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>月度趋势</h3><div class="meta">近 ' + ms.length + ' 个月 · 球局 / 训练</div></div>';
+    h += '<div class="trend">';
+    ms.forEach(function(m){
+      h += '<div class="tcol"><div class="tb">' +
+           '<i class="q" style="height:' + Math.round(m.q / maxv * 100) + '%"></i>' +
+           '<i class="t" style="height:' + Math.round(m.t / maxv * 100) + '%"></i>' +
+           '</div><span class="lbl">' + Number(m.m.slice(5)) + '月</span></div>';
+    });
+    h += '</div>';
+    h += '<div class="lgd"><span><i class="dq"></i>球局</span><span><i class="dt"></i>训练</span></div>';
+    h += '</div>';
+  }
+
+  /* 花费构成 */
+  var cats = {};
+  S.expenses.forEach(function(e){ var k = e.cat || '其他'; cats[k] = (cats[k] || 0) + (Number(e.amount) || 0); });
+  var keys = Object.keys(cats).sort(function(a, b){ return cats[b] - cats[a]; });
+  var sum = 0;
+  keys.forEach(function(k){ sum += cats[k]; });
+  var COL = {'场地':'#2b5cff', '课时':'#12a15c', '活动':'#e0761b', '停车':'#8b90a0', '球拍':'#e0567f', '穿线':'#00b3a4', '其他':'#c3c9d6'};
+  if(keys.length){
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3>花费构成</h3><div class="meta">共 ' + money(sum) + ' · ' + S.expenses.length + ' 笔</div></div>';
+    keys.forEach(function(k){
+      var pp = sum > 0 ? cats[k] / sum * 100 : 0;
+      h += '<div class="catrow"><span class="nm">' + esc(k) + '</span><span class="barwrap"><i style="width:' + pp.toFixed(1) + '%;background:' + (COL[k] || '#c3c9d6') + '"></i></span><span class="amt">' + money(cats[k]) + '</span></div>';
+    });
+    h += '</div>';
+  }
+  return h;
+}
+
+function lessonBlock(l, full){
+  var h = '';
+  var title = l.coach || l.venue || (l.dur ? l.dur + ' 分钟' : '训练课');
+  h += '<div class="li-title">第 ' + l.seq + ' 次 · ' + esc(title) + '</div>';
+  var bits = [l.date];
+  if(l.dur) bits.push(l.dur + ' 分钟');
+  if(l.venue) bits.push(l.venue);
+  h += '<div class="li-meta">' + bits.join(' · ') + ' · 还剩 ' + (l.left != null ? l.left : S.remain) + ' 次</div>';
+  var cost = [];
+  if(l.site) cost.push('场地 ' + money(l.site));
+  if(l.fee) cost.push('课时 ' + money(l.fee));
+  if(cost.length) h += '<div class="li-meta">' + cost.join(' · ') + '</div>';
+  h += '<div class="lab">课程要点：</div>';
+  if(l.points && l.points.length){
+    h += '<ul class="pts">';
+    (full ? l.points : l.points.slice(0, 3)).forEach(function(p){ h += '<li>' + esc(p) + '</li>'; });
+    h += '</ul>';
+  }else{
+    h += '<div style="font-size:13px;color:#a3a8b8">还没记要点</div>';
+  }
+  var hasPts = l.points && l.points.length;
+  h += '<span class="link" onclick="editLesson(\'' + l.id + '\')">' + (hasPts ? '要点详情 / 编辑' : '＋ 补课堂要点') + '</span>';
+  return h;
+}
+
+function viewLessons(){
+  var list = S.lessons.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  var h = '<div class="sec-hd"><h2>课时记录</h2><span class="act" onclick="addLesson()">+ 记一次</span></div>';
+  h += '<div class="card tight" style="display:flex;align-items:center;margin-bottom:12px">';
+  h += '<div style="font-size:13px;color:#5f6577">累计 <b style="font-size:16px">' + (list[0] ? list[0].seq : 0) + '</b> 次课 · 剩余 <b style="font-size:16px">' + S.remain + '</b> 次</div>';
+  h += '<span style="margin-left:auto;font-size:13px;color:#2b5cff;font-weight:600" onclick="addCredit()">+ 充课</span>';
+  h += '</div>';
+  if(!list.length) return h + '<div class="card"><div class="empty">还没有课程记录<br><span class="link" onclick="addLesson()" style="margin-top:10px">＋ 记第一次课</span></div></div>';
+  list.forEach(function(l){
+    h += '<div class="card">' + lessonBlock(l, false) + '</div>';
+  });
+  return h;
+}
+
+function viewEvents(){
+  var h = '<div class="sec-hd"><h2>俱乐部活动</h2><span class="act" onclick="addEvent()">+ 发起活动</span></div>';
+  var list = S.events.slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  if(!list.length) return h + '<div class="card"><div class="empty">还没有活动<br><span class="link" onclick="addEvent()" style="margin-top:10px">＋ 发起第一个活动</span></div></div>';
+  list.forEach(function(e){
+    var full = e.joined >= e.cap;
+    var d = daysFromNow(e.date);
+    var pill = e.mine ? '<span class="pill green">已报名</span>'
+      : (full ? '<span class="pill orange">已满</span>' : '<span class="pill blue">可报名</span>');
+    h += '<div class="card">';
+    h += '<div class="card-hd"><div class="ev-title">' + esc(e.title) + '</div>' + pill + '</div>';
+    h += '<div class="li-meta">' + fmtDate(e.date) + (d >= 0 ? '（' + (d === 0 ? '今天' : d + ' 天后') + '）' : '（已结束）') + ' · ' + e.level + '</div>';
+    h += '<div class="rows">';
+    h += '<div class="row"><span class="k">时段</span><span>' + e.time + '</span></div>';
+    h += '<div class="row"><span class="k">场馆</span><span>' + esc(e.place) + '</span></div>';
+    h += '<div class="row"><span class="k">费用</span><span>' + money(e.fee) + ' / 人（AA）</span></div>';
+    h += '</div>';
+    h += '<div class="bar"><i style="width:' + Math.min(100, e.joined / e.cap * 100) + '%"></i></div>';
+    h += '<div class="cap"><span>已报名 ' + e.joined + ' 人</span><span>上限 ' + e.cap + ' 人</span></div>';
+    h += '<div class="btns">';
+    if(d < 0){
+      h += '<div class="btn disabled">已结束</div>';
+    }else if(e.mine){
+      h += '<button class="btn ghost" onclick="toggleEvent(\'' + e.id + '\')">取消报名</button>';
+    }else if(full){
+      h += '<button class="btn disabled" onclick="toast(\'人满了，可在群里问问有没有人退出\')">已满 · 候补</button>';
+    }else{
+      h += '<button class="btn primary" onclick="toggleEvent(\'' + e.id + '\')">报名</button>';
+    }
+    h += '<button class="btn ghost" style="flex:0 0 84px" onclick="shareEvent(\'' + e.id + '\')">分享</button>';
+    h += '</div></div>';
+  });
+  return h;
+}
+
+function viewExpenses(){
+  var total = monthTotal();
+  var cats = byCat();
+  var keys = Object.keys(cats).sort(function(a, b){ return cats[b] - cats[a]; });
+  var max = keys.length ? cats[keys[0]] : 1;
+  var att = monthAttendance();
+
+  var h = '<div class="sec-hd"><h2>花费</h2><span class="act" onclick="addExpense()">+ 记一笔</span></div>';
+  h += '<div class="card">';
+  h += '<div style="font-size:12.5px;color:#8b90a0">' + thisMonth().replace('-', ' 年 ') + ' 月支出</div>';
+  h += '<div class="big">' + money(total).replace('¥', '¥ ') + '<small>' + (att ? '折合每次 ' + money(total / att) : '') + '</small></div>';
+  h += '<div class="cbars">';
+  keys.forEach(function(k){
+    h += '<div class="cbar"><span class="cn">' + k + '</span>';
+    h += '<span class="ct"><i style="width:' + (cats[k] / max * 100) + '%;background:' + catColor(k) + '"></i></span>';
+    h += '<span class="cv">' + money(cats[k]) + '</span></div>';
+  });
+  if(!keys.length) h += '<div class="empty">这个月还没有记录</div>';
+  h += '</div></div>';
+
+  var rec = S.expenses.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  var yearTotal = rec.reduce(function(s, x){ return s + Number(x.amount); }, 0);
+  h += '<div class="sec-hd"><h2>明细</h2><span class="act" style="color:#a3a8b8">共 ' + rec.length + ' 笔 · 累计 ' + money(yearTotal) + '</span></div>';
+
+  var byMonth = {};
+  rec.forEach(function(x){
+    var m = x.date.slice(0, 7);
+    if(!byMonth[m]) byMonth[m] = { list:[], sum:0 };
+    byMonth[m].list.push(x);
+    byMonth[m].sum += Number(x.amount);
+  });
+  var months = Object.keys(byMonth).sort().reverse();
+  months.forEach(function(m){
+    var g = byMonth[m];
+    h += '<div class="mhead"><span class="mt">' + m.slice(0, 4) + ' 年 ' + Number(m.slice(5, 7)) + ' 月</span><span class="ms">' + money(g.sum) + '</span></div>';
+    h += '<div class="card">';
+    g.list.forEach(function(x){
+      h += '<div class="line-item">';
+      h += '<div class="ic" style="background:' + hex2rgba(catColor(x.cat), .12) + ';color:' + catColor(x.cat) + '">' + x.cat.slice(0, 1) + '</div>';
+      h += '<div class="tx"><b>' + esc(x.note || x.cat) + '</b><span>' + x.date + ' · ' + x.cat + '</span></div>';
+      h += '<div class="am">' + money(x.amount) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
+function viewSport(){
+  var t = SPORT.total;
+  var h = '<div class="sec-hd"><h2>运动</h2><span class="act" style="color:#a3a8b8">2026 年 · 来自「羽毛球档案」</span></div>';
+  h += '<div class="card"><div class="stats">';
+  h += '<div class="stat"><b>' + t.count + '<i>次</i></b><span>全年次数</span></div>';
+  h += '<div class="stat"><b>' + Math.round(t.hours) + '<i>小时</i></b><span>全年时长</span></div>';
+  h += '<div class="stat"><b>' + t.days + '<i>天</i></b><span>运动天数</span></div>';
+  h += '</div></div>';
+
+  var maxP = 1;
+  SPORT.byProject.forEach(function(p){ if(p.count > maxP) maxP = p.count; });
+  h += '<div class="card">';
+  h += '<div class="card-hd"><h3>分项目</h3><div class="meta">' + SPORT.byProject.length + ' 类 · 按次数</div></div>';
+  h += '<div class="cbars" style="margin-top:12px">';
+  SPORT.byProject.forEach(function(p){
+    h += '<div class="cbar"><span class="cn" style="width:64px;flex:0 0 64px">' + esc(p.name) + '</span>';
+    h += '<span class="ct"><i style="width:' + Math.max(4, p.count / maxP * 100) + '%;background:' + sportColor(p.name) + '"></i></span>';
+    h += '<span class="cv" style="width:66px;flex:0 0 66px">' + p.count + ' 次</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="hr"></div>';
+  h += '<div style="font-size:12.5px;color:#8b90a0">羽毛球（球局＋训练）共 ' + badmintonCount() + ' 次，占全年时长 ' + badmintonShare() + '</div>';
+  h += '</div>';
+
+  var maxM = 1;
+  SPORT.months.forEach(function(m){ if(m.count > maxM) maxM = m.count; });
+  h += '<div class="card">';
+  h += '<div class="card-hd"><h3>月度节奏</h3><div class="meta">最多 ' + busiest() + '</div></div>';
+  h += '<div class="cbars" style="margin-top:12px">';
+  SPORT.months.forEach(function(m){
+    var hot = m.count === maxM;
+    h += '<div class="cbar"><span class="cn" style="width:34px;flex:0 0 34px">' + Number(m.m.slice(5, 7)) + ' 月</span>';
+    h += '<span class="ct"><i style="width:' + Math.max(3, m.count / maxM * 100) + '%;background:' + (hot ? 'linear-gradient(90deg,#ffc078,#e0761b)' : 'linear-gradient(90deg,#8fb0ff,#2b5cff)') + '"></i></span>';
+    h += '<span class="cv">' + m.count + ' 次</span></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="sec-hd"><h2>最近</h2><span class="act" style="color:#a3a8b8">最近 ' + SPORT.recent.length + ' 次</span></div>';
+  h += '<div class="card">';
+  SPORT.recent.forEach(function(r){
+    h += '<div class="line-item">';
+    h += '<div class="ic" style="background:' + hex2rgba(sportColor(r.p), .12) + ';color:' + sportColor(r.p) + '">' + esc(r.p.slice(0, 1)) + '</div>';
+    h += '<div class="tx"><b>' + esc(r.p) + (r.note ? ' · ' + esc(r.note) : '') + '</b><span>' + r.date + '</span></div>';
+    h += '<div class="am">' + Math.round(r.min) + '<span style="font-size:11px;font-weight:600;color:#9aa0b0"> 分钟</span></div>';
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+var SPORT_COLOR = { '羽毛球':'#2b5cff', '羽毛球训练':'#7a8cff', '游泳':'#39b98a', '瑜伽':'#f0a13b', '跑步':'#e0761b', '跑步机':'#b47cff', '骑行':'#3fb3c9' };
+function sportColor(n){ return SPORT_COLOR[n] || '#b4bbcc'; }
+function badmintonCount(){
+  var n = 0;
+  SPORT.byProject.forEach(function(p){ if(p.name.indexOf('羽毛球') === 0) n += p.count; });
+  return n;
+}
+function badmintonShare(){
+  var b = 0;
+  SPORT.byProject.forEach(function(p){ if(p.name.indexOf('羽毛球') === 0) b += p.hours; });
+  return Math.round(b / SPORT.total.hours * 100) + '%';
+}
+function busiest(){
+  var best = SPORT.months[0] || { m:'', count:0 };
+  SPORT.months.forEach(function(m){ if(m.count > best.count) best = m; });
+  return Number(best.m.slice(5, 7)) + ' 月（' + best.count + ' 次）';
+}
+
+function viewRackets(){
+  var h = '<div class="sec-hd"><h2>球拍穿线</h2><span class="act" onclick="addRacket()">+ 添加球拍</span></div>';
+  if(!S.rackets.length) return h + '<div class="card"><div class="empty">还没有球拍<br><span class="link" onclick="addRacket()" style="margin-top:10px">＋ 添加第一支球拍</span></div></div>';
+  S.rackets.forEach(function(r){
+    var hasLast = !!r.last;
+    var used = hasLast ? -daysFromNow(r.last) : 0;
+    var due = hasLast && used >= 45;
+    h += '<div class="card">';
+    h += '<div class="card-hd"><h3 style="font-size:16.5px">' + esc(r.name) + '</h3>';
+    h += '<div class="meta">' + (!hasLast ? '还没记穿线' : (due ? '该换线了' : '手感在线')) + '</div></div>';
+    h += '<div class="lbs"><b>' + (r.lbs ? r.lbs : '—') + '</b><span>' + (r.lbs ? '磅' : '磅数待填') + (r.note ? ' · ' + esc(r.note) : '') + '</span></div>';
+    h += '<div class="rows"><div class="row"><span class="k">上次</span><span>' + (hasLast ? r.last + '（已用 ' + used + ' 天）' : '未记录') + '</span></div></div>';
+    if(hasLast){
+      h += '<div class="bar"><i style="width:' + Math.min(100, used / 60 * 100) + '%;background:' + (due ? 'linear-gradient(90deg,#ffc078,#e0761b)' : 'linear-gradient(90deg,#8fb0ff,#2b5cff)') + '"></i></div>';
+      h += '<div class="cap"><span>' + (due ? '建议 45 天内换一次' : '一般 45 天左右换线') + '</span><span>' + Math.min(100, Math.round(used / 60 * 100)) + '%</span></div>';
+    }
+    h += '<div class="btns"><button class="btn primary" onclick="stringRacket(\'' + r.id + '\')">记录穿线</button>';
+    h += '<button class="btn ghost" style="flex:0 0 84px" onclick="delRacket(\'' + r.id + '\')">删除</button></div>';
+    h += '</div>';
+  });
+  return h;
+}
+
+function viewSettings(){
+  var u = S.user;
+  var h = '<div class="sec-hd"><h2>设置</h2></div>';
+  h += '<div class="card tight">';
+  h += '<div class="set-row" onclick="editProfile()"><span>昵称</span><span class="v">' + (u.name ? esc(u.name) : '未填写') + '</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="editProfile()"><span>年龄</span><span class="v">' + (u.age ? u.age + ' 岁' : '未填写') + '</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="editProfile()"><span>球龄</span><span class="v">' + ((u.years || u.months) ? u.years + ' 年 ' + u.months + ' 个月' : '未填写') + '</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="editProfile()"><span>常去场馆</span><span class="v">' + (u.venues && u.venues.length ? esc(u.venues.join('、')) : '未填写') + '</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="addCredit()"><span>剩余课次</span><span class="v">' + S.remain + ' 次</span><span class="arrow">›</span></div>';
+  h += '</div>';
+
+  h += '<div class="sec-hd"><h2>数据</h2></div>';
+  h += '<div class="card tight">';
+  h += '<div class="set-row" onclick="showExport()"><span>导出我的数据</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="loadSample()"><span>载入一份示例数据看看效果</span><span class="arrow">›</span></div>';
+  h += '<div class="set-row" onclick="resetAll()"><span class="danger">清空所有记录</span><span class="arrow">›</span></div>';
+  h += '</div>';
+
+  h += '<div class="card tight">';
+  h += '<div style="font-size:12.5px;color:#9aa0b0;line-height:1.8">数据存在这台手机的浏览器里（localStorage），换设备或清缓存会丢。正式版会改成云端账号，多人共用一份数据。</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ===== 渲染 ===== */
+var TABS = [
+  { k:'overview', n:'概览' },
+  { k:'sport',    n:'运动' },
+  { k:'lessons',  n:'课时记录' },
+  { k:'events',   n:'俱乐部活动' },
+  { k:'expenses', n:'花费' },
+  { k:'rackets',  n:'球拍穿线' },
+  { k:'settings', n:'设置' }
+];
+
+function render(){
+  var u = S.user;
+  var h = '';
+  var sub = [];
+  if(u.age) sub.push(u.age + ' 岁');
+  if(u.years || u.months) sub.push('球龄 ' + u.years + ' 年 ' + u.months + ' 个月');
+  h += '<div class="hd"><span class="nm">' + (u.name ? esc(u.name) : '未命名球友') + '</span>';
+  if(sub.length) h += '<span class="sub">· ' + sub.join(' · ') + '</span>';
+  else h += '<span class="sub" onclick="editProfile()" style="color:#2b5cff">点这里填我的信息 ›</span>';
+  h += '<span class="right">' + (new Date().getMonth() + 1) + '月' + new Date().getDate() + '日</span></div>';
+
+  h += '<div class="tabs"><div class="tabwrap">';
+  TABS.forEach(function(t){
+    h += '<button class="tab' + (TAB === t.k ? ' on' : '') + '" onclick="go(\'' + t.k + '\')">' + t.n + '</button>';
+  });
+  h += '</div></div>';
+
+  if(TAB === 'overview') h += viewOverview();
+  else if(TAB === 'sport') h += viewSport();
+  else if(TAB === 'lessons') h += viewLessons();
+  else if(TAB === 'events') h += viewEvents();
+  else if(TAB === 'expenses') h += viewExpenses();
+  else if(TAB === 'rackets') h += viewRackets();
+  else h += viewSettings();
+
+  document.getElementById('app').innerHTML = h;
+}
+
+function go(k){
+  TAB = k;
+  render();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ===== 交互 ===== */
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function hex2rgba(hex, a){
+  var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+}
+function openSheet(html){
+  document.getElementById('sheet').innerHTML = html;
+  document.getElementById('mask').classList.add('on');
+}
+function closeSheet(){
+  document.getElementById('mask').classList.remove('on');
+}
+document.getElementById('mask').addEventListener('click', function(e){
+  if(e.target.id === 'mask') closeSheet();
+});
+
+function toggleEvent(id){
+  var e = null;
+  S.events.forEach(function(x){ if(x.id === id) e = x; });
+  if(!e) return;
+  if(e.mine){
+    e.mine = false; e.joined = Math.max(0, e.joined - 1);
+    toast('已取消报名');
+  }else{
+    if(e.joined >= e.cap){ toast('已满'); return; }
+    e.mine = true; e.joined += 1;
+    toast('报名成功，记得提前 10 分钟到场');
+  }
+  save(); render();
+}
+
+function shareEvent(id){
+  var e = null;
+  S.events.forEach(function(x){ if(x.id === id) e = x; });
+  if(!e) return;
+  var txt = '【' + e.title + '】' + fmtDate(e.date) + ' ' + e.time + '，' + e.place + '，' + money(e.fee) + '/人，已报 ' + e.joined + '/' + e.cap + '，还差 ' + Math.max(0, e.cap - e.joined) + ' 人';
+  openSheet(
+    '<div class="sheet-hd"><h3>复制这段发到群里</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="pre">' + esc(txt) + '</div>' +
+    '<div class="sheet-ft" style="margin-top:14px"><button class="btn ghost" onclick="closeSheet()">关闭</button>' +
+    '<button class="btn primary" onclick="copyText(' + JSON.stringify(txt).replace(/"/g, '&quot;') + ')">复制文案</button></div>'
+  );
+}
+function copyText(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); toast('已复制'); }catch(e){ toast('长按上面的文字复制'); }
+  document.body.removeChild(ta);
+}
+
+/* --- 课程 --- */
+function editLesson(id){
+  var l = null;
+  S.lessons.forEach(function(x){ if(x.id === id) l = x; });
+  if(!l) return;
+  openSheet(
+    '<div class="sheet-hd"><h3>第 ' + l.seq + ' 次 · ' + esc(l.coach) + '</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="fld"><label>日期</label><input id="f_date" type="date" value="' + l.date + '"></div>' +
+    '<div class="fld"><label>课程要点（一行一条）</label><textarea id="f_pts">' + esc(l.points.join('\n')) + '</textarea>' +
+    '<div class="hint">每条写成一句「怎么做」的话，复习时更好用</div></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="saveLesson(\'' + l.id + '\')">保存</button></div>'
+  );
+}
+function saveLesson(id){
+  var l = null;
+  S.lessons.forEach(function(x){ if(x.id === id) l = x; });
+  if(!l) return;
+  l.date = document.getElementById('f_date').value || l.date;
+  l.points = document.getElementById('f_pts').value.split('\n')
+    .map(function(s){ return s.trim(); }).filter(Boolean);
+  save(); closeSheet(); render(); toast('已保存');
+}
+function addLesson(){
+  var maxSeq = 0;
+  S.lessons.forEach(function(l){ if(l.seq > maxSeq) maxSeq = l.seq; });
+  openSheet(
+    '<div class="sheet-hd"><h3>记一次课</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>日期</label><input id="n_date" type="date" value="' + TODAY + '"></div>' +
+      '<div class="fld"><label>第几次</label><input id="n_seq" type="number" value="' + (maxSeq + 1) + '"></div>' +
+    '</div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>教练 / 球馆</label><input id="n_coach" placeholder="尤尼克斯" value=""></div>' +
+      '<div class="fld"><label>本次花费</label><input id="n_fee" type="number" placeholder="0" value="0"></div>' +
+    '</div>' +
+    '<div class="fld"><label>课程要点（一行一条）</label><textarea id="n_pts" placeholder="控制节奏：打完球先判断球路，再迅速起跳…"></textarea></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="createLesson()">保存</button></div>'
+  );
+}
+function createLesson(){
+  var seq = parseInt(document.getElementById('n_seq').value, 10) || 1;
+  var coach = document.getElementById('n_coach').value.trim() || '训练课';
+  var date = document.getElementById('n_date').value || TODAY;
+  var fee = Number(document.getElementById('n_fee').value) || 0;
+  var pts = document.getElementById('n_pts').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  S.lessons.push({ id:uid(), seq:seq, date:date, coach:coach, place:(S.user.venues[0] || ''), points:pts });
+  S.remain = Math.max(0, S.remain - 1);
+  if(fee > 0) S.expenses.push({ id:uid(), date:date, cat:'课时', amount:fee, note:'第 ' + seq + ' 次课' });
+  save(); closeSheet(); render(); toast('已记录第 ' + seq + ' 次课');
+}
+function addCredit(){
+  openSheet(
+    '<div class="sheet-hd"><h3>充课</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>增加课次</label><input id="c_num" type="number" value="10"></div>' +
+      '<div class="fld"><label>金额</label><input id="c_amt" type="number" value="300"></div>' +
+    '</div>' +
+    '<div class="fld"><label>备注</label><input id="c_note" value="10 节课包"></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="doCredit()">确认</button></div>'
+  );
+}
+function doCredit(){
+  var n = parseInt(document.getElementById('c_num').value, 10) || 0;
+  var amt = Number(document.getElementById('c_amt').value) || 0;
+  var note = document.getElementById('c_note').value.trim() || '课包';
+  if(n <= 0){ toast('课次要大于 0'); return; }
+  S.remain += n;
+  if(amt > 0) S.expenses.push({ id:uid(), date:TODAY, cat:'课时', amount:amt, note:note });
+  save(); closeSheet(); render(); toast('已充 ' + n + ' 次');
+}
+
+/* --- 活动 --- */
+function venueChips(){
+  var vs = S.user.venues || [];
+  if(!vs.length) return '';
+  var h = '<div class="chips">';
+  vs.forEach(function(v, i){
+    h += '<span class="chip" onclick="setPlace(' + i + ')">' + esc(v) + '</span>';
+  });
+  h += '</div>';
+  return h;
+}
+function setPlace(i){
+  var el = document.getElementById('e_place');
+  if(el && S.user.venues[i]) el.value = S.user.venues[i];
+}
+
+function addEvent(){
+  openSheet(
+    '<div class="sheet-hd"><h3>发起活动</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="fld"><label>活动名称</label><input id="e_title" placeholder="周三晚固定局"></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>日期</label><input id="e_date" type="date" value="' + TODAY + '"></div>' +
+      '<div class="fld"><label>时段</label><input id="e_time" placeholder="19:00-21:00"></div>' +
+    '</div>' +
+    '<div class="fld"><label>场馆</label><input id="e_place" placeholder="点下面快捷填，或自己写清几号场" value="' + esc(S.user.venues[0] || '') + '">' + venueChips() + '</div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>人数上限</label><input id="e_cap" type="number" value="12"></div>' +
+      '<div class="fld"><label>人均费用</label><input id="e_fee" type="number" value="35"></div>' +
+    '</div>' +
+    '<div class="fld"><label>水平要求</label><select id="e_level"><option>不限</option><option>初级</option><option selected>中级</option><option>中高级</option><option>高级</option></select></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="publishEvent()">发布</button></div>'
+  );
+}
+function publishEvent(){
+  var title = document.getElementById('e_title').value.trim();
+  if(!title){ toast('先起个名字'); return; }
+  var e = {
+    id: uid(),
+    title: title,
+    date: document.getElementById('e_date').value || TODAY,
+    time: document.getElementById('e_time').value.trim() || '19:00-21:00',
+    place: document.getElementById('e_place').value.trim() || (S.user.venues[0] || '待定'),
+    cap: parseInt(document.getElementById('e_cap').value, 10) || 12,
+    joined: 1,
+    mine: true,
+    fee: Number(document.getElementById('e_fee').value) || 0,
+    level: document.getElementById('e_level').value
+  };
+  S.events.push(e);
+  save(); closeSheet(); TAB = 'events'; render(); toast('活动已发布，可以点「分享」发到群里');
+}
+
+/* --- 花费 --- */
+function addExpense(){
+  openSheet(
+    '<div class="sheet-hd"><h3>记一笔</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>日期</label><input id="x_date" type="date" value="' + TODAY + '"></div>' +
+      '<div class="fld"><label>金额</label><input id="x_amt" type="number" placeholder="45"></div>' +
+    '</div>' +
+    '<div class="fld"><label>类别</label><select id="x_cat"><option>场地</option><option>课时</option><option>球</option><option>穿线</option><option>其他</option></select></div>' +
+    '<div class="fld"><label>备注</label><input id="x_note" placeholder="周三局 AA"></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="createExpense()">保存</button></div>'
+  );
+}
+function createExpense(){
+  var amt = Number(document.getElementById('x_amt').value);
+  if(!amt || amt <= 0){ toast('填个金额'); return; }
+  S.expenses.push({
+    id: uid(),
+    date: document.getElementById('x_date').value || TODAY,
+    cat: document.getElementById('x_cat').value,
+    amount: amt,
+    note: document.getElementById('x_note').value.trim() || ''
+  });
+  save(); closeSheet(); render(); toast('已记一笔');
+}
+
+/* --- 球拍 --- */
+function addRacket(){
+  openSheet(
+    '<div class="sheet-hd"><h3>添加球拍</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="fld"><label>型号</label><input id="r_name" placeholder="天斧 88D Pro"></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>磅数</label><input id="r_lbs" type="number" value="26"></div>' +
+      '<div class="fld"><label>上次穿线</label><input id="r_last" type="date" value="' + TODAY + '"></div>' +
+    '</div>' +
+    '<div class="fld"><label>备注</label><input id="r_note" placeholder="4U / 主力拍"></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="createRacket()">保存</button></div>'
+  );
+}
+function createRacket(){
+  var name = document.getElementById('r_name').value.trim();
+  if(!name){ toast('填个型号'); return; }
+  S.rackets.push({
+    id: uid(),
+    name: name,
+    lbs: Number(document.getElementById('r_lbs').value) || 26,
+    last: document.getElementById('r_last').value || TODAY,
+    note: document.getElementById('r_note').value.trim()
+  });
+  save(); closeSheet(); render(); toast('已添加');
+}
+function stringRacket(id){
+  var r = null;
+  S.rackets.forEach(function(x){ if(x.id === id) r = x; });
+  if(!r) return;
+  openSheet(
+    '<div class="sheet-hd"><h3>' + esc(r.name) + ' · 穿线</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>日期</label><input id="s_date" type="date" value="' + TODAY + '"></div>' +
+      '<div class="fld"><label>磅数</label><input id="s_lbs" type="number" value="' + (r.lbs || 26) + '"></div>' +
+    '</div>' +
+    '<div class="fld"><label>花费</label><input id="s_fee" type="number" value="45"></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="doString(\'' + r.id + '\')">记录</button></div>'
+  );
+}
+function doString(id){
+  var r = null;
+  S.rackets.forEach(function(x){ if(x.id === id) r = x; });
+  if(!r) return;
+  r.last = document.getElementById('s_date').value || TODAY;
+  r.lbs = Number(document.getElementById('s_lbs').value) || r.lbs;
+  var fee = Number(document.getElementById('s_fee').value) || 0;
+  if(fee > 0) S.expenses.push({ id:uid(), date:r.last, cat:'穿线', amount:fee, note:r.name + ' · ' + r.lbs + ' 磅' });
+  save(); closeSheet(); render(); toast('已记录，' + r.lbs + ' 磅');
+}
+function delRacket(id){
+  S.rackets = S.rackets.filter(function(x){ return x.id !== id; });
+  save(); render(); toast('已删除');
+}
+
+/* --- 设置 --- */
+function editProfile(){
+  var u = S.user;
+  openSheet(
+    '<div class="sheet-hd"><h3>我的信息</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>昵称</label><input id="u_name" value="' + esc(u.name) + '"></div>' +
+      '<div class="fld"><label>年龄</label><input id="u_age" type="number" value="' + u.age + '"></div>' +
+    '</div>' +
+    '<div class="f2">' +
+      '<div class="fld"><label>球龄（年）</label><input id="u_y" type="number" value="' + u.years + '"></div>' +
+      '<div class="fld"><label>球龄（月）</label><input id="u_m" type="number" value="' + u.months + '"></div>' +
+    '</div>' +
+    '<div class="fld"><label>常去场馆</label><input id="u_home" value="' + esc((u.venues || []).join('、')) + '" placeholder="李宁博乐、龙潭、东单">' +
+    '<div class="hint">多个场馆用「、」或空格隔开，发起活动时能一键填入</div></div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">取消</button>' +
+    '<button class="btn primary" onclick="saveProfile()">保存</button></div>'
+  );
+}
+function saveProfile(){
+  S.user.name = document.getElementById('u_name').value.trim() || '球友';
+  S.user.age = parseInt(document.getElementById('u_age').value, 10) || S.user.age;
+  S.user.years = parseInt(document.getElementById('u_y').value, 10) || 0;
+  S.user.months = Math.min(11, Math.max(0, parseInt(document.getElementById('u_m').value, 10) || 0));
+  var vtxt = document.getElementById('u_home').value.trim();
+  S.user.venues = vtxt ? vtxt.split(/[、,，\s]+/).filter(Boolean) : [];
+  save(); closeSheet(); render(); toast('已保存');
+}
+function showExport(){
+  openSheet(
+    '<div class="sheet-hd"><h3>我的数据</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="pre">' + esc(JSON.stringify(S, null, 2)) + '</div>' +
+    '<div class="sheet-ft" style="margin-top:14px"><button class="btn ghost" onclick="closeSheet()">关闭</button>' +
+    '<button class="btn primary" onclick="copyText(JSON.stringify(S))">复制</button></div>'
+  );
+}
+function resetAll(){
+  openSheet(
+    '<div class="sheet-hd"><h3>确认清空？</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div style="font-size:13.5px;color:#5f6577;line-height:1.8;margin-bottom:16px">会清掉所有课程、活动、花费和球拍，变回一张白纸。这个操作不能撤销。</div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">算了</button>' +
+    '<button class="btn primary" style="background:#e5484d" onclick="doReset()">确认清空</button></div>'
+  );
+}
+function doReset(){
+  S = emptyState();
+  save(); closeSheet(); TAB = 'overview'; render(); toast('已清空，从一张白纸开始');
+}
+function loadSample(){
+  openSheet(
+    '<div class="sheet-hd"><h3>载入示例数据？</h3><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div style="font-size:13.5px;color:#5f6577;line-height:1.8;margin-bottom:16px">会用一个虚构球友的课程、活动、花费和球拍把页面填满，方便看效果。你现有的记录会被覆盖。</div>' +
+    '<div class="sheet-ft"><button class="btn ghost" onclick="closeSheet()">算了</button>' +
+    '<button class="btn primary" onclick="doLoadSample()">载入</button></div>'
+  );
+}
+function doLoadSample(){
+  var keep = S.user;
+  S = sampleState();
+  S.user = keep;
+  save(); closeSheet(); TAB = 'overview'; render(); toast('已载入示例数据');
+}
+
+/* ===== 启动 ===== */
+render();
+</script>
+</body>
+</html>
